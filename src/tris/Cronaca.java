@@ -24,22 +24,17 @@ public class Cronaca implements Spettatore {
 
     @Override
     public void mossaFatta(Mossa mossa, Segno segno) {
-        String messaggio;
+        storia.add(segno.toString() + " " + mossa.rigaGrande() + " " + mossa.colonnaGrande() + " " + mossa.riga() + " " + mossa.colonna());
 
+        if(partita.getVincitore(mossa.rigaGrande(), mossa.colonnaGrande()) != null ){
+            storia.add(segno.toString() + " vince il tris piccolo " + mossa.rigaGrande() + " " + mossa.colonnaGrande());
+        } 
+        if(partita.isFinita() && partita.getVincitore() != null){
+            storia.add(segno.toString() + " vince la partita");
+        }
         if(partita.isFinita() && partita.getVincitore() == null){
-            messaggio = "Pari";
-        }
-        else if(partita.isFinita() && partita.getVincitore() != null){
-            messaggio = segno.toString() + " vince la partita";
-        }
-        else if(!partita.isFinita() && partita.getVincitore(mossa.rigaGrande(), mossa.colonnaGrande()) != null ){
-            messaggio = segno.toString() + " vince il tris piccolo " + mossa.rigaGrande() + mossa.colonnaGrande();
-        }
-        else{
-            messaggio = segno.toString() + mossa.rigaGrande() + mossa.colonnaGrande() + mossa.riga() + mossa.colonna();
-        }
-
-        storia.add(messaggio);
+           storia.add("Pari");
+        }               
     }
 
     /** Le righe scritte fin qui, in una lista nuova: cambiarla non cambia la cronaca. */
