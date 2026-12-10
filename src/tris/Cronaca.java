@@ -14,8 +14,8 @@ import java.util.List;
  * Gli spazi sono uno solo, nessuno spazio in fondo.
  */
 public class Cronaca implements Spettatore {
-    private List<String> storia = new ArrayList<>();
-    private UltimateTris partita;
+    private final List<String> storia = new ArrayList<>();
+    private final UltimateTris partita;
 
     /** Una cronaca ancora vuota della partita. Per scriverla va aggiunta come spettatore della stessa partita. */
     public Cronaca(UltimateTris partita) {

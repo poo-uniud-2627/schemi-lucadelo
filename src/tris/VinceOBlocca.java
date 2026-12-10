@@ -93,9 +93,7 @@ public class VinceOBlocca implements Giocatore {
      */
     private boolean isVincenteTris(int riga, int colonna, Griglia<Segno> tris, Segno turno){
         tris.metti(riga, colonna, turno);
-        if(tris.tris() == turno)
-            return true;
-        return false;
+        return tris.tris() == turno;
     }
 
     /**
